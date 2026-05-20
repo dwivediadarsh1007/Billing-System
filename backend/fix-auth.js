@@ -1,0 +1,15 @@
+console.log('🔧 Authentication Fix Steps:');
+console.log('\n1. Clear Browser Storage:');
+console.log('   - Open browser developer tools (F12)');
+console.log('   - Go to Application tab');
+console.log('   - Clear Storage > Local Storage');
+console.log('   - Refresh page');
+console.log('\n2. Login Again:');
+console.log('   - Go to http://localhost:3000');
+console.log('   - Login with OM Traders credentials');
+console.log('   - Email: Anand@gmail.com');
+console.log('\n3. Test Business Profile:');
+console.log('   - Go to Business Profile in sidebar');
+console.log('   - Try to edit and save business info');
+console.log('   - Try to upload logo');
+console.log('\n✅ This should fix "User not found" error');

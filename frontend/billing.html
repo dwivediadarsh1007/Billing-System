@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Billing System</title>
+    <link rel="stylesheet" href="sheets.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Retail Billing System</h1>
+        </header>
+
+        <main>
+            <!-- Customer Information Section -->
+            <section class="customer-info">
+                <h2>Customer Information</h2>
+                <div class="form-grid">
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="customerSearch">Select or Add Customer:</label>
+                        <div class="customer-search-wrapper">
+                            <input type="text" id="customerSearch" placeholder="Search customer by name, phone, or email..." autocomplete="off">
+                            <div id="customerSuggestions" class="suggestions hidden"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerName">Customer Name:</label>
+                        <input type="text" id="customerName" placeholder="Enter customer name">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone:</label>
+                        <input type="tel" id="customerPhone" placeholder="Enter phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email:</label>
+                        <input type="email" id="customerEmail" placeholder="Enter email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceDate">Invoice Date:</label>
+                        <input type="date" id="invoiceDate">
+                    </div>
+                    <div class="form-group" style="display: flex; gap: 10px; align-items: flex-end;">
+                        <button onclick="saveCustomer()" class="btn-success" style="flex: 1; margin: 0;">Save to Customer List</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Management Section -->
+            <section class="product-management">
+                <h2>Add Products</h2>
+                <div class="product-form">
+                    <div class="form-row">
+                        <div id="productSearchWrapper" class="product-search-group">
+                            <input type="text" id="productName" placeholder="Search product..." autocomplete="off">
+                            <div id="productSuggestions" class="suggestions hidden"></div>
+                        </div>
+                        <input type="number" id="productPrice" placeholder="Price" step="0.01" min="0">
+                        <input type="number" id="productQuantity" placeholder="Quantity" min="1" value="1">
+                        <button onclick="addProduct()" class="btn-primary">Add Product</button>
+                    </div>
+                </div>
+                
+                <!-- Quick Add Products -->
+                <div class="quick-add">
+                    <h3>Quick Add Products</h3>
+                    <div class="quick-products" id="quickProducts">
+                        <!-- Products will be added here dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Invoice Items Table -->
+            <section class="invoice-items">
+                <h2>Invoice Items</h2>
+                <div class="table-container">
+                    <table id="invoiceTable">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoiceItems">
+                            <!-- Items will be added here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="summary">
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <label>Subtotal:</label>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <label for="taxRate">Tax Rate (%):</label>
+                        <input type="number" id="taxRate" value="0" step="0.1" min="0" max="100">
+                    </div>
+                    <div class="summary-item">
+                        <label>Tax Amount:</label>
+                        <span id="taxAmount">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <label for="discount">Discount:</label>
+                        <input type="number" id="discount" value="0" step="0.01" min="0">
+                    </div>
+                    <div class="summary-item total">
+                        <label>Total Amount:</label>
+                        <span id="totalAmount">$0.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="actions">
+                <button onclick="generateInvoice()" class="btn-primary">Generate Invoice</button>
+                <button onclick="printInvoice()" class="btn-secondary">Print Invoice</button>
+                <button onclick="clearInvoice()" class="btn-danger">Clear All</button>
+                <button onclick="saveInvoice()" class="btn-success">Save Invoice</button>
+            </section>
+        </main>
+
+        <!-- Invoice Preview (Hidden by default) -->
+        <div id="invoicePreview" class="invoice-preview hidden">
+            <div class="invoice-content">
+                <div class="invoice-header">
+                    <h1>INVOICE</h1>
+                    <div class="invoice-details">
+                        <p><strong>Invoice #:</strong> <span id="invoiceNumber"></span></p>
+                        <p><strong>Date:</strong> <span id="displayDate"></span></p>
+                    </div>
+                </div>
+                
+                <div class="customer-details">
+                    <h3>Bill To:</h3>
+                    <p id="displayCustomer"></p>
+                </div>
+
+                <div class="invoice-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="displayItems"></tbody>
+                    </table>
+                </div>
+
+                <div class="invoice-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="displaySubtotal"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax:</span>
+                        <span id="displayTax"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Discount:</span>
+                        <span id="displayDiscount"></span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <strong>Total:</strong>
+                        <strong id="displayTotal"></strong>
+                    </div>
+                </div>
+
+                <div class="invoice-footer">
+                    <p>Thank you for your business!</p>
+                    <button onclick="closeInvoicePreview()" class="btn-secondary">Close</button>
+                    <button onclick="printInvoice()" class="btn-primary">Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sheets.js"></script>
+</body>
+</html>
