@@ -11,7 +11,8 @@ try {
   console.warn('Failed to read auth from localStorage:', e);
 }
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+// const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://billing-backend-db3o.onrender.com/api';
 
 class ApiService {
   // Get stored token — check in-memory first, then localStorage
